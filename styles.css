@@ -1,0 +1,932 @@
+/* ========================================
+   THE EVERLASTING JOURNEY - STYLES
+   ======================================== */
+
+/* ==================
+   RESET & BASE
+   ================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    /* SHARPNESS OPTIMIZATION */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+body {
+    font-family: 'IM Fell English', serif;
+    background: #2a2420;
+    min-height: 100vh;
+    overflow-x: hidden;
+    max-width: 100vw;
+    position: relative;
+}
+
+/* ==================
+   PARCHMENT BACKGROUND
+   ================== */
+.parchment-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 0;
+    /* Aged paper with brown-yellow tones */
+    background: 
+        /* Age spots and stains */
+        radial-gradient(ellipse at 15% 25%, rgba(139,90,43,0.12) 0%, transparent 4%),
+        radial-gradient(ellipse at 85% 75%, rgba(139,90,43,0.09) 0%, transparent 5%),
+        radial-gradient(circle at 45% 60%, rgba(139,90,43,0.07) 0%, transparent 3%),
+        radial-gradient(circle at 70% 30%, rgba(160,82,45,0.08) 0%, transparent 2.5%),
+        radial-gradient(circle at 25% 85%, rgba(139,90,43,0.06) 0%, transparent 3.5%),
+        /* Worn edges - darker corners */
+        radial-gradient(ellipse at 0% 0%, rgba(101,67,33,0.15) 0%, transparent 40%),
+        radial-gradient(ellipse at 100% 0%, rgba(101,67,33,0.15) 0%, transparent 40%),
+        radial-gradient(ellipse at 0% 100%, rgba(101,67,33,0.15) 0%, transparent 40%),
+        radial-gradient(ellipse at 100% 100%, rgba(101,67,33,0.15) 0%, transparent 40%),
+        /* Base color - brown-yellow aged paper */
+        linear-gradient(135deg, 
+            #f4e7d7 0%,
+            #e8d5b7 25%,
+            #ddc8a4 50%,
+            #e8d5b7 75%,
+            #d4c4a8 100%
+        );
+}
+
+/* For image background mode */
+.parchment-bg.use-image {
+    background-image: url('assets/paper-texture.jpg') !important;
+    background-size: cover;
+    background-position: center;
+}
+
+.parchment-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.15;
+    /* Paper fiber grain and wrinkles */
+    background-image: 
+        /* Horizontal fibers */
+        repeating-linear-gradient(
+            0deg, 
+            transparent, 
+            transparent 1px, 
+            rgba(139,90,43,0.03) 1px, 
+            rgba(139,90,43,0.03) 2px
+        ),
+        /* Vertical fibers */
+        repeating-linear-gradient(
+            90deg, 
+            transparent, 
+            transparent 1px, 
+            rgba(139,90,43,0.03) 1px, 
+            rgba(139,90,43,0.03) 2px
+        ),
+        /* Diagonal wrinkles */
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 50px,
+            rgba(139,90,43,0.02) 50px,
+            rgba(139,90,43,0.02) 51px
+        ),
+        /* Paper grain noise */
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at center, transparent 40%, rgba(42, 36, 32, 0.4) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ==================
+   DUST PARTICLES
+   ================== */
+.dust-particle {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    animation: dustFall linear infinite;
+}
+
+@keyframes dustFall {
+    0% {
+        transform: translateY(-10vh) translateX(0);
+        opacity: 0;
+    }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.8; }
+    100% {
+        transform: translateY(110vh) translateX(50px);
+        opacity: 0;
+    }
+}
+
+/* ==================
+   QUEST SCROLL
+   ================== */
+#questScroll {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(42, 36, 32, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#questScroll.hidden {
+    animation: fadeOut 0.5s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes fadeOut {
+    to { opacity: 0; }
+}
+
+.scroll-container {
+    position: relative;
+    width: min(500px, 90vw);
+    height: min(700px, 80vh);
+    background: linear-gradient(180deg, #f4e7d7 0%, #e8d5b7 100%);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    padding: 40px 30px;
+    border: 3px solid #8b5a2b;
+    animation: scrollUnfurl 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.3s both;
+}
+
+@keyframes scrollUnfurl {
+    0% {
+        transform: scaleY(0) rotateX(90deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scaleY(1) rotateX(0deg);
+        opacity: 1;
+    }
+}
+
+.scroll-decoration {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    color: #8b5a2b;
+}
+
+.quest-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 6vw, 32px);
+    color: #5a3825;
+    text-align: center;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    animation: inkDraw 1s ease-out 1.5s both;
+}
+
+.quest-text {
+    font-size: clamp(16px, 4vw, 18px);
+    color: #6b4e3d;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 30px;
+    animation: inkDraw 1s ease-out 2s both;
+}
+
+.quest-button {
+    display: block;
+    margin: 0 auto;
+    padding: 15px 40px;
+    background: #8b5a2b;
+    border: 2px solid #5a3825;
+    border-radius: 5px;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #f4e7d7;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(90, 56, 37, 0.4);
+    transition: all 0.3s ease;
+    animation: inkDraw 1s ease-out 2.5s both;
+}
+
+.quest-button:hover {
+    background: #a0652f;
+    transform: translateY(-2px);
+}
+
+@keyframes inkDraw {
+    0% {
+        opacity: 0;
+        filter: blur(4px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+/* ==================
+   MAP CONTAINER
+   ================== */
+#mapContainer {
+    opacity: 0;
+    position: relative;
+    padding: 60px 20px 100px;
+    max-width: 800px;
+    margin: 0 auto;
+    min-height: 150vh;
+    z-index: 3;
+}
+
+#mapContainer.visible {
+    animation: mapUnfold 1.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes mapUnfold {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) rotate(-5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.map-title {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(32px, 8vw, 48px);
+    color: #5a3825;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(90, 56, 37, 0.3);
+}
+
+.map-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(14px, 3.5vw, 16px);
+    color: #6b4e3d;
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 60px;
+}
+
+/* ==================
+   COMPASS
+   ================== */
+.compass {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 80px;
+    height: 80px;
+    z-index: 100;
+    opacity: 0.6;
+    animation: compassSpin 20s linear infinite;
+}
+
+@keyframes compassSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==================
+   JOURNEY PATH
+   ================== */
+.journey-path {
+    position: relative;
+    padding: 40px 0;
+    min-height: 1400px;
+}
+
+/* ==================
+   ROAD PATH SVG
+   ================== */
+.road-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.road-segment {
+    fill: none;
+    stroke: #8b5a2b;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.6;
+    filter: drop-shadow(0 2px 4px rgba(90, 56, 37, 0.3));
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+}
+
+.road-segment.draw {
+    animation: drawRoad 1.5s ease-out forwards;
+}
+
+@keyframes drawRoad {
+    to { 
+        stroke-dashoffset: 0;
+    }
+}
+
+/* ==================
+   GRASS TERRAIN
+   ================== */
+.grass-symbol {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* ==================
+   MAP DECORATIONS
+   ================== */
+.map-decoration {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    line-height: 1;
+}
+
+.decoration-forest {
+    animation: sway 3s ease-in-out infinite;
+}
+
+.decoration-mountain {
+    opacity: 0.7;
+}
+
+.decoration-garden {
+    opacity: 0.85;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+/* ==================
+   SKY CREATURES
+   ================== */
+.decoration-cloud {
+    animation: cloudDrift linear infinite;
+    position: fixed;
+    z-index: 1;
+}
+
+@keyframes cloudDrift {
+    0% { transform: translateX(-100px); }
+    100% { transform: translateX(calc(100vw + 100px)); }
+}
+
+.decoration-dragon {
+    animation: dragonFly ease-in-out infinite;
+    position: fixed;
+    z-index: 1;
+    opacity: 0;
+}
+
+@keyframes dragonFly {
+    0%, 100% { 
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    10%, 90% {
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(50vw) translateY(-30px);
+    }
+}
+
+/* ==================
+   CHARACTER
+   ================== */
+.character {
+    position: absolute;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.character-crown {
+    line-height: 1;
+}
+
+.character-snowflake {
+    line-height: 1;
+    margin-top: -5px;
+}
+
+.character.idle {
+    animation: characterIdle 2s ease-in-out infinite;
+}
+
+.character.walking {
+    animation: characterWalk 0.6s ease-in-out infinite;
+}
+
+@keyframes characterIdle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes characterWalk {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-3px) rotate(2deg); }
+}
+
+/* ==================
+   LOCATIONS
+   ================== */
+.location-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    opacity: 0;
+    z-index: 10;
+}
+
+.location-container.visible {
+    animation: locationAppear 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes locationAppear {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.location-marker {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.location-marker.clickable {
+    animation: glow 1.5s ease-in-out infinite;
+}
+
+.location-marker.clickable:hover {
+    transform: scale(1.1);
+}
+
+@keyframes glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+    }
+    50% {
+        filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8));
+    }
+}
+
+/* Ethereal Question Mark Location (Location #7) */
+#location-6 .location-marker {
+    animation: etherealFloat 3s ease-in-out infinite, etherealGlow 2s ease-in-out infinite !important;
+}
+
+@keyframes etherealFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes etherealGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+    }
+    50% {
+        filter: drop-shadow(0 0 30px rgba(255, 255, 255, 1));
+    }
+}
+
+#location-6 .location-icon {
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+}
+
+.location-icon {
+    font-size: 60px;
+    filter: drop-shadow(0 4px 8px rgba(90, 56, 37, 0.4));
+}
+
+.location-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(16px, 4vw, 20px);
+    color: #5a3825;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* ==================
+   EVENT PANEL
+   ================== */
+.event-panel {
+    position: fixed;
+    right: -100%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(450px, 90vw);
+    max-height: 85vh;
+    background: linear-gradient(135deg, #f4e7d7 0%, #e8d5b7 100%);
+    border: 4px solid #8b5a2b;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: -10px 10px 40px rgba(0, 0, 0, 0.6);
+    z-index: 2000;
+    overflow-y: auto;
+    transition: right 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    display: flex;
+    flex-direction: column;
+}
+
+.event-panel.active {
+    right: 20px;
+}
+
+/* Blank Page Event Panel (Location #7) */
+.event-panel.blank-page {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%) !important;
+    border: 2px solid rgba(200, 200, 200, 0.3) !important;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2) !important;
+}
+
+.event-panel.blank-page .event-title {
+    color: #999;
+    font-weight: 300;
+    text-decoration: none;
+}
+
+.event-panel.blank-page .event-text {
+    color: #666;
+    text-align: center;
+    font-size: clamp(16px, 4vw, 18px);
+}
+
+.event-panel.blank-page .wax-seal {
+    display: none;
+}
+
+/* Memory Photo Container */
+.memory-photo-container {
+    position: relative;
+    width: 300px;
+    max-width: 100%;
+    height: 225px;
+    margin: 0 auto 20px;
+    display: none;
+    animation: photoFloat 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+@keyframes photoFloat {
+    0% {
+        transform: translateY(-200px) rotate(-15deg);
+        opacity: 0;
+    }
+    60% {
+        transform: translateY(10px) rotate(5deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) rotate(-2deg);
+        opacity: 1;
+    }
+}
+
+.memory-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 8px solid #f4e7d7;
+    border-radius: 3px;
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(0, 0, 0, 0.1);
+    display: block;
+}
+
+.photo-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    border-radius: 3px;
+    display: none;
+}
+
+/* Overlay Types */
+.overlay-dusty-old {
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(139, 90, 43, 0.15) 0%, transparent 20%),
+        radial-gradient(circle at 70% 60%, rgba(139, 90, 43, 0.12) 0%, transparent 15%),
+        radial-gradient(circle at 50% 80%, rgba(139, 90, 43, 0.1) 0%, transparent 18%),
+        linear-gradient(to bottom, rgba(244, 231, 215, 0.3) 0%, rgba(139, 90, 43, 0.2) 100%);
+    mix-blend-mode: multiply;
+}
+
+.overlay-vintage {
+    background: linear-gradient(to bottom, rgba(112, 66, 20, 0.3) 0%, rgba(112, 66, 20, 0.15) 100%);
+    mix-blend-mode: overlay;
+}
+
+.overlay-torn-edges {
+    background: none;
+    border: 2px solid rgba(244, 231, 215, 0.8);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-none {
+    display: none !important;
+}
+
+/* Photo Pins */
+.photo-pin {
+    position: absolute;
+    font-size: 24px;
+    z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    animation: pinAppear 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    opacity: 0;
+}
+
+.pin-top-left {
+    top: -8px;
+    left: 15%;
+    animation-delay: 2s;
+}
+
+.pin-top-right {
+    top: -8px;
+    right: 15%;
+    animation-delay: 2.2s;
+}
+
+@keyframes pinAppear {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.3) rotate(180deg);
+    }
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+/* Icon Frame (Fallback) */
+.event-frame {
+    width: 100%;
+    aspect-ratio: 4/3;
+    max-height: 35vh;
+    background: #d4c4a8;
+    border: 8px solid #5a3825;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(60px, 15vw, 80px);
+}
+
+.event-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(20px, 5vw, 24px);
+    color: #5a3825;
+    text-align: center;
+    margin-bottom: 15px;
+    text-decoration: underline;
+}
+
+.event-text {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(14px, 3.5vw, 16px);
+    color: #6b4e3d;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.wax-seal {
+    display: block;
+    margin: 10px auto 0;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #a0252a 0%, #7a1d21 100%);
+    border-radius: 50%;
+    border: 3px solid #5a1416;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(90, 20, 22, 0.5);
+}
+
+.wax-seal:hover {
+    transform: scale(1.1);
+}
+
+.wax-seal::before {
+    content: '✕';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: #f4e7d7;
+    font-weight: bold;
+}
+
+/* ==================
+   FINALE OVERLAY
+   ================== */
+#finaleOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle, rgba(244, 231, 215, 0.98) 0%, rgba(232, 213, 183, 0.98) 100%);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+}
+
+#finaleOverlay.active {
+    display: flex;
+    animation: brighten 2s ease-out;
+}
+
+@keyframes brighten {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.finale-content {
+    text-align: center;
+    max-width: 90%;
+    animation: scaleIn 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1s both;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.finale-message {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(24px, 6vw, 40px);
+    color: #5a3825;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.finale-submessage {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(18px, 4vw, 24px);
+    color: #6b4e3d;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.replay-btn {
+    padding: 16px 40px;
+    background: #8b5a2b;
+    border: 2px solid #5a3825;
+    border-radius: 5px;
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: #f4e7d7;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.replay-btn:hover {
+    background: #a0652f;
+    transform: translateY(-2px);
+}
+
+/* ==================
+   MUSIC CONTROL
+   ================== */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background: rgba(139, 90, 43, 0.8);
+    border: 2px solid #5a3825;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1500;
+    transition: transform 0.3s ease;
+}
+
+.music-control:hover {
+    transform: scale(1.1);
+}
+
+.music-control::before {
+    content: '🔊';
+    font-size: 24px;
+}
+
+/* ==================
+   WHITE LIGHT TRANSITION
+   ================== */
+.white-light-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.8) 100%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.white-light-overlay.expanding {
+    width: 300vw;
+    height: 300vh;
+    opacity: 1;
+    backdrop-filter: brightness(3);
+}
+
+/* ==================
+   RESPONSIVE
+   ================== */
+@media (max-width: 768px) {
+    .compass {
+        width: 60px;
+        height: 60px;
+    }
+    .event-panel.active {
+        right: 5%;
+        width: 90vw;
+    }
+}
