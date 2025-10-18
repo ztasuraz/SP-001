@@ -288,8 +288,8 @@ const CONFIG = {
             // --- OPTION 1: PLAN A (THE HOPEFUL INVITATION) ---
             message: [
                 "Hehe, lan man thế đủ rồi nhỉ :P",
-                "Nhân ngày lễ 20-10 sắp tới, tôi muốn gửi đến Nhy một chút gì đó thật đặc biệt, dù nhỏ bé thôi nhưng từ tận đáy lòng.",
-                "Con vợ đã vất vả rất nhiều để mang lại hạnh phúc cho người khác rồi, nên hôm nay là ngày mà con vợ xứng đáng được nhận lại gấp đôi, gấp ba, gấp bội lần sự hạnh phúc nhee.",
+                "Nhân ngày lễ 20-10 sắp tới, tôi muốn gửi đến Nhy một chút gì đó thật đặc biệt như này.",
+                "Con vợ đã vất vả nhiều để mang lại hạnh phúc cho mọi người rồi, nên hôm nay là ngày mà con vợ xứng đáng được nhận lại gấp đôi, gấp ba, gấp bội lần sự hạnh phúc đó nhee.",
                 "Chúc con vợ một ngày 20-10 thật nhiều niềm vui, chúc cho Sứ giả của Nụ cười của tôi luôn rạng rỡ, tươi vui như những đóa hoa này ^^",
             ],
             icon: "❓",

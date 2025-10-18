@@ -865,23 +865,6 @@ body {
     font-style: italic;
 }
 
-.replay-btn {
-    padding: 16px 40px;
-    background: #8b5a2b;
-    border: 2px solid #5a3825;
-    border-radius: 5px;
-    font-family: 'Playfair Display', serif; /* Changed from Cinzel */
-    font-size: 16px;
-    color: #f4e7d7;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.replay-btn:hover {
-    background: #a0652f;
-    transform: translateY(-2px);
-}
 
 /* ==================
    MUSIC CONTROL

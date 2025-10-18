@@ -66,6 +66,7 @@ function acceptQuest() {
             initializeMap();
             const bgMusic = document.getElementById('bgMusic');
             if (bgMusic) {
+                bgMusic.volume = 0.5; // Set default volume to 50%
                 bgMusic.play().catch(e => console.log("Autoplay prevented:", e)); // Attempt to play music
             }
         }, 800);
@@ -570,7 +571,7 @@ function openEvent(index) {
     }, 300);
 }
 
-function typeWriterMultiLine(messageLines, element, waxSealElement) { // Added waxSealElement parameter
+function typeWriterMultiLine(messageLines, element, waxSealElement, callback) { // Added callback parameter
     // Handle both array (multi-line) and string (single-line) messages
     const lines = Array.isArray(messageLines) ? messageLines : [messageLines];
     let currentLine = 0;
@@ -578,12 +579,15 @@ function typeWriterMultiLine(messageLines, element, waxSealElement) { // Added w
     
     function typeNextChar() {
         if (currentLine >= lines.length) {
-            // All text finished, show wax seal
+            // All text finished
             if (waxSealElement) {
                 setTimeout(() => {
                     waxSealElement.style.opacity = '1';
                     waxSealElement.style.pointerEvents = 'auto';
-                }, 500); // Small delay after text finishes
+                }, 500); // Small delay after text finishes for wax seal
+            }
+            if (callback) {
+                callback(); // Execute callback immediately for finale submessage/button
             }
             return;
         }
@@ -660,23 +664,30 @@ function triggerWhiteLightTransition(videoUrl) {
 function triggerFinale(finalLocation) {
     const finaleOverlay = document.getElementById('finaleOverlay');
     const finaleMessage = document.getElementById('finaleMessage');
+    const finaleSubmessage = document.querySelector('#finaleOverlay .finale-submessage');
+
+    // Initially hide submessage
+    if (finaleSubmessage) finaleSubmessage.style.opacity = '0';
     
     // Handle multi-line or single-line message
     const messageLines = Array.isArray(finalLocation.message) ? finalLocation.message : [finalLocation.message];
-    finaleMessage.innerHTML = messageLines.join('<br>');
+    finaleMessage.innerHTML = ''; // Clear content for typing animation
     
     finaleOverlay.classList.add('active');
     
-    // After finale closes, show location #7 (the question mark)
-    // Override the close behavior for finale
-    const originalCloseFinale = window.closeFinale || function() {
-        finaleOverlay.classList.remove('active');
-    };
-    
-    window.closeFinale = function() {
-        originalCloseFinale();
-        // Removed redundant showLocation(6) call as location 6 is the finale.
-    };
+    // Type out the finale message
+    setTimeout(() => {
+        typeWriterMultiLine(messageLines, finaleMessage, null, () => { // Pass null for waxSealElement, use callback for submessage
+            // After finale message finishes typing, show submessage
+            if (finaleSubmessage) {
+                finaleSubmessage.style.transition = 'opacity 1s ease-in';
+                finaleSubmessage.style.opacity = '1';
+            }
+        });
+    }, 500); // Small delay before typing starts
+
+    // Removed window.closeFinale override as there is no replay button.
+    // The finale overlay will remain active until the user closes the tab.
 }
 
 // ==================
