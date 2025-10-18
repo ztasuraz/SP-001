@@ -174,7 +174,7 @@ const CONFIG = {
     locations: [
         {
             id: 0,
-            title: "Home Sweet Home",
+            title: "36+1",
             icon: "🏡",
             isStart: true,
             x: 50,      // % from left
@@ -182,15 +182,15 @@ const CONFIG = {
         },
         {
             id: 1,
-            title: "The Grand Court",
+            title: "Trời mây ẩn mình",
             message: [
-                "The Traveler arrived at the Queen's court. Here, she was a figure of immense power, issuing commands with playful authority.",
-                "It was a grand performance, but even in this game, the Traveler sensed that the Queen's sharp eyes saw him not just as a subordinate, but as someone... different."
+                "Người ta kể rằng, trong một xưởng vẽ ẩn mình giữa những tầng mây, có một Nữ Họa Sĩ nọ, người có thể vẽ những bức tranh không tưởng.",
+                "Cô, với chỉ những ánh sao và niềm đam mê của mình, đã thổi hồn cho những nhân vật huyền thoại, mang họ đến với thế gian để mọi người cùng chiêm ngưỡng...", 
             ],
-            icon: "🏰",
+            icon: "🌌",
             memoryPhoto: {
                 enabled: true,
-                imagePath: "assets/memories/toilet-throne.jpg",
+                imagePaths: ["assets/LOC-1.jpg", "assets/IMG1.jpg"],
                 overlay: {
                     enabled: true,
                     type: "dusty-old"
@@ -201,15 +201,15 @@ const CONFIG = {
         },
         {
             id: 2,
-            title: "The Wild Garden",
+            title: "Dưới bầu trời sao",
             message: [
-                "Beyond the court lay the Queen's private garden. It was chaotic, wild, and bursting with unruly, vibrant life.",
-                "Here, the Queen laughed freely, told unruly stories, and her sky was a whirlwind of unpredictable color. The Traveler realized this garden was more 'her' than the throne ever was."
+                "Mỗi khi cô vẽ, nghệ thuật của cô mang lại niềm vui cho vô số người xem từ bên dưới.",
+                "Với từng ánh sao, cô dùng hết tâm huyết của mình để vẽ lên bầu trời, biến cả những ngày buồn nhất của mọi người trở thành ngày vui - như một Sứ giả của Nụ cười."
             ],
-            icon: "🌸",
+            icon: "✨",
             memoryPhoto: {
                 enabled: true,
-                imagePath: "assets/memories/fluffy-garden.jpg",
+                imagePaths: ["assets/LOC-2.jpg", "assets/IMG2.jpg"],
                 overlay: {
                     enabled: true,
                     type: "vintage"
@@ -220,15 +220,15 @@ const CONFIG = {
         },
         {
             id: 3,
-            title: "The Whispering Woods",
+            title: "Trời vắng sao",
             message: [
-                "Every kingdom has its shadows. The Traveler's path led to a dark forest, a place of old wounds and betrayals that still stung.",
-                "Here, the Queen confessed her greatest fear: that all travelers eventually leave. Seeing her tremble, the Traveler made a solemn promise: 'Even if my path leads me away, I swear I will always find my way back to you.'"
+                "Nhưng vẽ cho cả thế gian, cũng có nghĩa là cho đi một phần của chính mình. Càng mang lại nhiều niềm vui, trời sao kia cũng dần vắng bóng những ánh sao...",
+                "Có những ngày, cô thức dậy và thấy bảng màu đã cạn kiệt. Vào những ngày đó, trời sao kia cũng tĩnh lặng, nghỉ ngơi để cô tìm lại sắc màu từ trong giấc mơ...",
             ],
-            icon: "🚂",
+            icon: "🌙",
             memoryPhoto: {
                 enabled: true,
-                imagePath: "assets/memories/land-of-36.jpg",
+                imagePaths: ["assets/LOC-3.jpg", "assets/IMG3.jpg"],
                 overlay: {
                     enabled: true,
                     type: "torn-edges"
@@ -239,34 +239,35 @@ const CONFIG = {
         },
         {
             id: 4,
-            title: "The Grotto of Glimmering Gifts",
+            title: "Trời mưa lặng",
             message: [
-                "Promises are wind, but actions are stone. The Traveler knew he had to prove his words.",
-                "He returned with treasures from the outside world: a cake that held the taste of a distant festival, and a shared map of stars that would never fade. They were proof that someone was thinking of the Queen."
+                // "Promises are wind, but actions are stone. The Traveler knew he had to prove his words.",
+                "Những người đã từng chiêm ngưỡng bầu trời sao ấy, cũng đã nhận ra sự thay đổi của bầu trời sao. Họ nhận ra, ngay cả ngôi sao sáng nhất cũng cần biết rằng ánh sao của nó đang được trân trọng.",
+                "Vậy nên, họ viết và viết và viết; viết để ánh sao biết vẫn còn người cần đến nó, viết để Nữ hoạ sĩ biết cô không hề cô đơn...",
             ],
-            icon: "💎",
+            icon: "🌧️",
             memoryPhoto: {
                 enabled: true,
-                imagePath: "assets/memories/ceo-office.jpg",
+                imagePaths: ["assets/LOC-4.jpg", "assets/IMG4.png"],
                 overlay: {
                     enabled: true,
                     type: "dusty-old"
                 }
             },
-            x: 40,
+            x: 50,
             y: 880
         },
         {
             id: 5,
-            title: "The Queen's Sanctum",
+            title: "Trời rực sao",
             message: [
-                "The Traveler finally reached the heart of the kingdom. He had seen her power, her humor, her pain, and her grace. He had kept his promise.",
-                "Looking at the Queen, whose sky was now calm, he realized the old map was finished. The journey he set out on was complete. But what comes next is a story yet unwritten..."
+                "Mây tan, cũng là lúc Nữ hoạ sĩ trở lại. Cô lại bắt đầu vẽ, song lần này là với những sắc màu rực rỡ và sâu lắng hơn bao giờ hết.",
+                "Trời sao mới của cô rực rỡ hơn bao giờ hết, song cũng thật tĩnh lặng. Nhưng, đó là một tuyệt tác của niềm vui bình yên, đẹp hơn bất kỳ cơn bão tiếng cười nào..",
             ],
-            icon: "🌹",
+            icon: "🌠",
             memoryPhoto: {
                 enabled: true,
-                imagePath: "assets/memories/queens-garden.jpg",
+                imagePaths: ["assets/LOC-5.jpg", "assets/IMG5.jpg"],
                 overlay: {
                     enabled: false,
                     type: "none"
@@ -286,22 +287,11 @@ const CONFIG = {
 
             // --- OPTION 1: PLAN A (THE HOPEFUL INVITATION) ---
             message: [
-                "The journey on this map is over.",
-                "But I feel the real journey—the one I truly want to take—has only just begun.",
-                "So I have to ask...",
-                "Do we draw a new map, together?"
+                "Hehe, lan man thế đủ rồi nhỉ :P",
+                "Nhân ngày lễ 20-10 sắp tới, tôi muốn gửi đến Nhy một chút gì đó thật đặc biệt, dù nhỏ bé thôi nhưng từ tận đáy lòng.",
+                "Con vợ đã vất vả rất nhiều để mang lại hạnh phúc cho người khác rồi, nên hôm nay là ngày mà con vợ xứng đáng được nhận lại gấp đôi, gấp ba, gấp bội lần sự hạnh phúc nhee.",
+                "Chúc con vợ một ngày 20-10 thật nhiều niềm vui, chúc cho Sứ giả của Nụ cười của tôi luôn rạng rỡ, tươi vui như những đóa hoa này ^^",
             ],
-
-            // --- OPTION 2: PLAN B (THE RESPECTFUL GOODBYE) ---
-            /*
-            message: [
-                "The journey on this map is over.",
-                "Thank you for every step, every laugh, and every shared secret. I will cherish it always.",
-                "But I think this is where my path ends.",
-                "Goodbye, Tuyết Nhy."
-            ],
-            */
-
             icon: "❓",
             memoryPhoto: {
                 enabled: false

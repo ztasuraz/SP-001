@@ -64,6 +64,10 @@ function acceptQuest() {
         mapContainer.classList.add('visible');
         setTimeout(() => {
             initializeMap();
+            const bgMusic = document.getElementById('bgMusic');
+            if (bgMusic) {
+                bgMusic.play().catch(e => console.log("Autoplay prevented:", e)); // Attempt to play music
+            }
         }, 800);
     }, 500);
 }
@@ -444,7 +448,7 @@ function moveCharacterTo(index) {
             currentLocation = index;
             
             if (location.isFinale) {
-                triggerFinale();
+                triggerFinale(location);
             } else {
                 setTimeout(() => openEvent(index), 500);
             }
@@ -466,9 +470,12 @@ function openEvent(index) {
     const location = CONFIG.locations[index];
     const panel = document.getElementById('eventPanel');
     const photoContainer = document.getElementById('memoryPhotoContainer');
-    const photoImg = document.getElementById('memoryPhoto');
+    const photoImg1 = document.getElementById('memoryPhoto1');
+    const photoImg2 = document.getElementById('memoryPhoto2');
     const photoOverlay = document.getElementById('photoOverlay');
     const eventFrame = document.getElementById('eventImage');
+    const pinTopLeft = document.querySelector('#memoryPhotoContainer .pin-top-left');
+    const pinTopRight = document.querySelector('#memoryPhotoContainer .pin-top-right');
     
     // Check if this is the blank page location
     if (location.isBlankPage) {
@@ -482,16 +489,50 @@ function openEvent(index) {
     
     // Clear text
     const textEl = document.getElementById('eventText');
+    const waxSeal = document.querySelector('.wax-seal'); // Get wax seal reference
     textEl.innerHTML = '';
     
-    // Handle memory photo or fallback to icon
-    if (location.memoryPhoto && location.memoryPhoto.enabled) {
-        // Hide icon frame, show photo
+    // Handle memory photo(s) or fallback to icon
+    if (location.memoryPhoto && location.memoryPhoto.enabled && location.memoryPhoto.imagePaths && location.memoryPhoto.imagePaths.length > 0) {
         eventFrame.style.display = 'none';
         photoContainer.style.display = 'block';
-        
-        // Set photo source
-        photoImg.src = location.memoryPhoto.imagePath;
+
+        // Reset images, animations, and pins
+        if (photoImg1) {
+            photoImg1.style.display = 'none';
+            photoImg1.style.animation = 'none';
+            photoImg1.src = '';
+        }
+        if (photoImg2) {
+            photoImg2.style.display = 'none';
+            photoImg2.style.animation = 'none';
+            photoImg2.src = '';
+        }
+        if (pinTopLeft) pinTopLeft.style.display = 'none';
+        if (pinTopRight) pinTopRight.style.display = 'none';
+
+
+        if (location.memoryPhoto.imagePaths.length === 1) {
+            if (photoImg1) {
+                photoImg1.src = location.memoryPhoto.imagePaths[0];
+                photoImg1.style.display = 'block';
+                photoImg1.style.animation = 'photoFloat1 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards';
+            }
+            if (pinTopLeft) pinTopLeft.style.display = 'block'; // Show only one pin for single image
+        } else if (location.memoryPhoto.imagePaths.length >= 2) {
+            if (photoImg1) {
+                photoImg1.src = location.memoryPhoto.imagePaths[0];
+                photoImg1.style.display = 'block';
+                photoImg1.style.animation = 'photoFloat1 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards';
+            }
+            if (photoImg2) {
+                photoImg2.src = location.memoryPhoto.imagePaths[1];
+                photoImg2.style.display = 'block';
+                photoImg2.style.animation = 'photoFloat2 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s forwards'; // Staggered animation
+            }
+            if (pinTopLeft) pinTopLeft.style.display = 'block'; // Show both pins for two images
+            if (pinTopRight) pinTopRight.style.display = 'block';
+        }
         
         // Apply overlay
         if (location.memoryPhoto.overlay && location.memoryPhoto.overlay.enabled) {
@@ -501,7 +542,7 @@ function openEvent(index) {
             photoOverlay.style.display = 'none';
         }
     } else {
-        // Show icon frame, hide photo (unless blank page)
+        // Show icon frame, hide photo container (unless blank page)
         photoContainer.style.display = 'none';
         if (!location.isBlankPage) {
             eventFrame.style.display = 'flex';
@@ -516,7 +557,7 @@ function openEvent(index) {
     
     // Type out message
     setTimeout(() => {
-        typeWriterMultiLine(location.message, textEl);
+        typeWriterMultiLine(location.message, textEl, waxSeal); // Pass waxSeal to typeWriterMultiLine
         
         // If blank page, trigger white light after message completes
         if (location.isBlankPage) {
@@ -529,14 +570,23 @@ function openEvent(index) {
     }, 300);
 }
 
-function typeWriterMultiLine(messageLines, element) {
+function typeWriterMultiLine(messageLines, element, waxSealElement) { // Added waxSealElement parameter
     // Handle both array (multi-line) and string (single-line) messages
     const lines = Array.isArray(messageLines) ? messageLines : [messageLines];
     let currentLine = 0;
     let currentChar = 0;
     
     function typeNextChar() {
-        if (currentLine >= lines.length) return;
+        if (currentLine >= lines.length) {
+            // All text finished, show wax seal
+            if (waxSealElement) {
+                setTimeout(() => {
+                    waxSealElement.style.opacity = '1';
+                    waxSealElement.style.pointerEvents = 'auto';
+                }, 500); // Small delay after text finishes
+            }
+            return;
+        }
         
         const line = lines[currentLine];
         
@@ -607,14 +657,13 @@ function triggerWhiteLightTransition(videoUrl) {
 // ==================
 // FINALE
 // ==================
-function triggerFinale() {
+function triggerFinale(finalLocation) {
     const finaleOverlay = document.getElementById('finaleOverlay');
     const finaleMessage = document.getElementById('finaleMessage');
     
     // Handle multi-line or single-line message
-    const finalLocation = CONFIG.locations[5];
     const messageLines = Array.isArray(finalLocation.message) ? finalLocation.message : [finalLocation.message];
-    finaleMessage.textContent = messageLines.join(' ');
+    finaleMessage.innerHTML = messageLines.join('<br>');
     
     finaleOverlay.classList.add('active');
     
@@ -626,12 +675,7 @@ function triggerFinale() {
     
     window.closeFinale = function() {
         originalCloseFinale();
-        // Show location #7 after a delay
-        setTimeout(() => {
-            if (CONFIG.locations.length > 6) {
-                showLocation(6);
-            }
-        }, 1000);
+        // Removed redundant showLocation(6) call as location 6 is the finale.
     };
 }
 

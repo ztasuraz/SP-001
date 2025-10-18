@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>The Everlasting Journey - A Quest for Princess Tuyết Nhi</title>
-    
+
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Styles -->
-    <link rel="stylesheet" href="styles.css">
-    
+    <link rel="stylesheet" href="styles.css" />
+
     <!-- Configuration -->
     <script src="config.js"></script>
-</head>
-<body>
+  </head>
+  <body>
     <!-- Background Layers -->
     <div class="parchment-bg"></div>
     <div class="parchment-texture"></div>
@@ -27,85 +33,118 @@
 
     <!-- Quest Scroll (Initial Screen) -->
     <div id="questScroll">
-        <div class="scroll-container">
-            <div class="scroll-decoration">⚜️</div>
-            <h1 class="quest-title">⚔️ Royal Decree ⚔️</h1>
-            <div class="quest-text">
-                <p style="margin-bottom: 15px;">Brave Adventurer,</p>
-                <p style="margin-bottom: 15px;">The Princess Tuyết Nhi awaits in the Queen's Garden!</p>
-                <p style="margin-bottom: 15px;">Journey through 5 legendary locations to reach her side and deliver your message of celebration for Vietnamese Women's Day.</p>
-                <p style="margin-bottom: 20px;">Will you accept this quest?</p>
-            </div>
-            <button class="quest-button" onclick="acceptQuest()">Accept Quest</button>
-            <div class="scroll-decoration" style="top: auto; bottom: 10px;">⚜️</div>
+      <div class="scroll-container">
+        <div class="scroll-decoration">⚜️</div>
+        <h1 class="quest-title">⚔️ Nhiệm vụ ⚔️</h1>
+        <div class="quest-text">
+          <p style="margin-bottom: 15px">
+            Hỡi người đang đọc được những dòng này,
+          </p>
+          <p style="margin-bottom: 15px">
+            Dưới đây là bản đồ dẫn đến những ghi chép về cuộc hành trình của một
+            nghệ nhân tài ba.
+          </p>
+          <p style="margin-bottom: 15px">
+            Hãy đi qua cả 5 điểm đến được đánh dấu trên bản đồ, thu thập những
+            ký ức quý giá bị chôn vùi trong thời gian và khám phá câu chuyện ẩn
+            đằng sau.
+          </p>
+          <p style="margin-bottom: 20px">Nhận nhiệm vụ ?</p>
         </div>
+        <button class="quest-button" onclick="acceptQuest()">Đồng ý</button>
+        <div class="scroll-decoration" style="top: auto; bottom: 10px">⚜️</div>
+      </div>
     </div>
 
     <!-- Compass -->
     <svg class="compass" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="45" fill="none" stroke="#8b5a2b" stroke-width="2"/>
-        <polygon points="50,10 55,45 50,40 45,45" fill="#a0252a"/>
-        <polygon points="50,90 55,55 50,60 45,55" fill="#5a3825"/>
-        <text x="50" y="25" text-anchor="middle" font-size="14" fill="#5a3825" font-family="Cinzel">N</text>
+      <circle
+        cx="50"
+        cy="50"
+        r="45"
+        fill="none"
+        stroke="#8b5a2b"
+        stroke-width="2"
+      />
+      <polygon points="50,10 55,45 50,40 45,45" fill="#a0252a" />
+      <polygon points="50,90 55,55 50,60 45,55" fill="#5a3825" />
+      <text
+        x="50"
+        y="25"
+        text-anchor="middle"
+        font-size="14"
+        fill="#5a3825"
+        font-family="Cinzel"
+      >
+        N
+      </text>
     </svg>
 
     <!-- Map Container -->
     <div id="mapContainer">
-        <h1 class="map-title">The Everlasting Journey</h1>
-        <p class="map-subtitle">~ A Tale of Friendship & Adventure ~</p>
-        
-        <div class="journey-path" id="journeyPath">
-            <!-- SVG Road Path Container -->
-            <svg class="road-svg" id="roadSvg" viewBox="0 0 800 1400" preserveAspectRatio="none">
-                <!-- Road segments will be added dynamically -->
-            </svg>
-            
-            <!-- Character (Princess Icon) -->
-            <div class="character idle" id="character">
-                <div class="character-crown" id="characterCrown">👑</div>
-                <div class="character-snowflake" id="characterSnowflake">❄️</div>
-            </div>
-            
-            <!-- Locations and decorations will be added dynamically -->
+      <h1 class="map-title">The Weaver of the Night</h1>
+      <p class="map-subtitle">~ Ten tén tén tèn ~</p>
+
+      <div class="journey-path" id="journeyPath">
+        <!-- SVG Road Path Container -->
+        <svg
+          class="road-svg"
+          id="roadSvg"
+          viewBox="0 0 800 1400"
+          preserveAspectRatio="none"
+        >
+          <!-- Road segments will be added dynamically -->
+        </svg>
+
+        <!-- Character (Princess Icon) -->
+        <div class="character idle" id="character">
+          <div class="character-crown" id="characterCrown">👑</div>
+          <div class="character-snowflake" id="characterSnowflake">❄️</div>
         </div>
+
+        <!-- Locations and decorations will be added dynamically -->
+      </div>
     </div>
 
     <!-- Event Panel (Memory Display) -->
     <div class="event-panel" id="eventPanel">
-        <!-- Memory Photo Container (floats down and gets pinned) -->
-        <div class="memory-photo-container" id="memoryPhotoContainer">
-            <div class="photo-pin pin-top-left">📌</div>
-            <div class="photo-pin pin-top-right">📌</div>
-            <img class="memory-photo" id="memoryPhoto" alt="Memory Photo">
-            <div class="photo-overlay" id="photoOverlay"></div>
+      <!-- Memory Photo Container (floats down and gets pinned) -->
+      <div class="memory-photo-container" id="memoryPhotoContainer">
+        <div class="memory-photos-wrapper">
+          <img class="memory-photo" id="memoryPhoto1" alt="Memory Photo 1" />
+          <img class="memory-photo" id="memoryPhoto2" alt="Memory Photo 2" />
+          <div class="photo-pin pin-top-left">📌</div>
+          <div class="photo-pin pin-top-right">📌</div>
         </div>
-        
-        <!-- Icon Display (fallback when no photo) -->
-        <div class="event-frame" id="eventImage"></div>
-        
-        <h3 class="event-title" id="eventTitle"></h3>
-        <p class="event-text" id="eventText"></p>
-        <div class="wax-seal" onclick="closeEvent()"></div>
+        <div class="photo-overlay" id="photoOverlay"></div>
+      </div>
+
+      <!-- Icon Display (fallback when no photo) -->
+      <div class="event-frame" id="eventImage"></div>
+
+      <h3 class="event-title" id="eventTitle"></h3>
+      <p class="event-text" id="eventText"></p>
+      <div class="wax-seal" onclick="closeEvent()"></div>
     </div>
 
     <!-- Finale Overlay -->
     <div id="finaleOverlay">
-        <div class="finale-content">
-            <h1 class="finale-message" id="finaleMessage"></h1>
-            <p class="finale-submessage">To the most amazing Tuyết Nhi 💖</p>
-            <button class="replay-btn" onclick="closeFinale()">Continue...</button>
-        </div>
+      <div class="finale-content">
+        <h1 class="finale-message" id="finaleMessage"></h1>
+        <p class="finale-submessage">- Poilie.</p>
+        <button class="replay-btn" onclick="closeFinale()">Continue...</button>
+      </div>
     </div>
 
     <!-- Music Control -->
     <div class="music-control" id="musicControl" onclick="toggleMusic()"></div>
 
     <!-- Background Music (Silent placeholder) -->
-    <audio id="bgMusic" loop>
-        <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+    <audio id="bgMusic" loop autoplay>
+      <source src="assets/golden.mp3" type="audio/mpeg" />
     </audio>
 
     <!-- Main Script -->
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

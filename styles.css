@@ -19,7 +19,7 @@
 }
 
 body {
-    font-family: 'IM Fell English', serif;
+    font-family: 'Lora', serif; /* Changed from IM Fell English */
     background: #2a2420;
     min-height: 100vh;
     overflow-x: hidden;
@@ -199,7 +199,7 @@ body {
 }
 
 .quest-title {
-    font-family: 'Cinzel', serif;
+    font-family: 'Playfair Display', serif; /* Changed from Cinzel */
     font-size: clamp(24px, 6vw, 32px);
     color: #5a3825;
     text-align: center;
@@ -225,7 +225,7 @@ body {
     background: #8b5a2b;
     border: 2px solid #5a3825;
     border-radius: 5px;
-    font-family: 'Cinzel', serif;
+    font-family: 'Playfair Display', serif; /* Changed from Cinzel */
     font-size: 16px;
     font-weight: 600;
     color: #f4e7d7;
@@ -282,7 +282,7 @@ body {
 }
 
 .map-title {
-    font-family: 'UnifrakturMaguntia', cursive;
+    font-family: 'Playfair Display', serif; /* Changed from UnifrakturMaguntia */
     font-size: clamp(32px, 8vw, 48px);
     color: #5a3825;
     text-align: center;
@@ -291,7 +291,7 @@ body {
 }
 
 .map-subtitle {
-    font-family: 'IM Fell English', serif;
+    font-family: 'Lora', serif; /* Changed from IM Fell English */
     font-size: clamp(14px, 3.5vw, 16px);
     color: #6b4e3d;
     text-align: center;
@@ -554,13 +554,18 @@ body {
 }
 
 .location-name {
-    font-family: 'Cinzel', serif;
+    font-family: 'Playfair Display', serif; /* Changed from Cinzel */
     font-size: clamp(16px, 4vw, 20px);
-    color: #5a3825;
+    color: #f4e7d7; /* Lighter color for better contrast */
     margin-top: 15px;
     text-align: center;
-    font-weight: 600;
-    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+    font-weight: 700; /* Bolder font */
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9); /* Even stronger shadow */
+    background-color: rgba(90, 56, 37, 0.9); /* Less transparent background */
+    padding: 6px 12px; /* Slightly more padding */
+    border-radius: 8px; /* More rounded corners */
+    border: 1px solid rgba(244, 231, 215, 0.3); /* Added border */
+    backdrop-filter: blur(3px); /* Slightly more blur */
 }
 
 /* ==================
@@ -615,32 +620,26 @@ body {
 /* Memory Photo Container */
 .memory-photo-container {
     position: relative;
-    width: 300px;
-    max-width: 100%;
-    height: 225px;
+    width: min(350px, 85%); /* Adjusted width for two images */
+    height: auto; /* Height will be determined by content */
     margin: 0 auto 20px;
     display: none;
-    animation: photoFloat 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    /* Animation will be applied to individual images */
 }
 
-@keyframes photoFloat {
-    0% {
-        transform: translateY(-200px) rotate(-15deg);
-        opacity: 0;
-    }
-    60% {
-        transform: translateY(10px) rotate(5deg);
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(0) rotate(-2deg);
-        opacity: 1;
-    }
+.memory-photos-wrapper {
+    display: flex;
+    gap: 10px; /* Space between images */
+    justify-content: center;
+    align-items: flex-start; /* Align images to top */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    position: relative;
+    z-index: 1;
 }
 
 .memory-photo {
-    width: 100%;
-    height: 100%;
+    width: calc(50% - 5px); /* Two images side-by-side with gap */
+    height: 120px; /* Reduced height for consistency */
     object-fit: cover;
     border: 8px solid #f4e7d7;
     border-radius: 3px;
@@ -648,6 +647,21 @@ body {
         0 4px 8px rgba(0, 0, 0, 0.3),
         inset 0 0 20px rgba(0, 0, 0, 0.1);
     display: block;
+    opacity: 0; /* Start hidden for animation */
+    transform: translateY(-50px) rotate(0deg); /* Initial state for animation */
+}
+
+/* New animations for two images */
+@keyframes photoFloat1 {
+    0% { transform: translateY(-200px) rotate(-15deg); opacity: 0; }
+    60% { transform: translateY(10px) rotate(5deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(-2deg); opacity: 1; }
+}
+
+@keyframes photoFloat2 {
+    0% { transform: translateY(-200px) rotate(15deg); opacity: 0; }
+    60% { transform: translateY(10px) rotate(-5deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(2deg); opacity: 1; }
 }
 
 .photo-overlay {
@@ -696,16 +710,19 @@ body {
     opacity: 0;
 }
 
-.pin-top-left {
+/* Positioning pins relative to the images within memory-photos-wrapper */
+.memory-photos-wrapper .pin-top-left {
     top: -8px;
-    left: 15%;
-    animation-delay: 2s;
+    left: 25%; /* Position over the first image */
+    transform: translateX(-50%);
+    animation-delay: 2.5s;
 }
 
-.pin-top-right {
+.memory-photos-wrapper .pin-top-right {
     top: -8px;
-    right: 15%;
-    animation-delay: 2.2s;
+    right: 25%; /* Position over the second image */
+    transform: translateX(50%);
+    animation-delay: 2.7s;
 }
 
 @keyframes pinAppear {
@@ -739,7 +756,7 @@ body {
 }
 
 .event-title {
-    font-family: 'Cinzel', serif;
+    font-family: 'Playfair Display', serif; /* Changed from Cinzel */
     font-size: clamp(20px, 5vw, 24px);
     color: #5a3825;
     text-align: center;
@@ -748,7 +765,7 @@ body {
 }
 
 .event-text {
-    font-family: 'IM Fell English', serif;
+    font-family: 'Lora', serif; /* Changed from IM Fell English */
     font-size: clamp(14px, 3.5vw, 16px);
     color: #6b4e3d;
     line-height: 1.7;
@@ -766,9 +783,11 @@ body {
     border-radius: 50%;
     border: 3px solid #5a1416;
     cursor: pointer;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s ease, opacity 0.5s ease; /* Added opacity transition */
     position: relative;
     box-shadow: 0 4px 10px rgba(90, 20, 22, 0.5);
+    opacity: 0; /* Initially hidden */
+    pointer-events: none; /* Disable clicks when hidden */
 }
 
 .wax-seal:hover {
@@ -813,8 +832,8 @@ body {
 }
 
 .finale-content {
-    text-align: center;
-    max-width: 90%;
+    text-align: left; /* Changed from center to left */
+    max-width: 80%;
     animation: scaleIn 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1s both;
 }
 
@@ -830,15 +849,16 @@ body {
 }
 
 .finale-message {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(24px, 6vw, 40px);
+    font-family: 'Playfair Display', serif; /* Changed from Cinzel */
+    font-size: clamp(24px, 4vw, 32px); /* Reduced size */
     color: #5a3825;
     margin-bottom: 20px;
     line-height: 1.4;
+    text-align: left; /* Ensure left alignment */
 }
 
 .finale-submessage {
-    font-family: 'IM Fell English', serif;
+    font-family: 'Lora', serif; /* Changed from IM Fell English */
     font-size: clamp(18px, 4vw, 24px);
     color: #6b4e3d;
     margin-bottom: 40px;
@@ -850,7 +870,7 @@ body {
     background: #8b5a2b;
     border: 2px solid #5a3825;
     border-radius: 5px;
-    font-family: 'Cinzel', serif;
+    font-family: 'Playfair Display', serif; /* Changed from Cinzel */
     font-size: 16px;
     color: #f4e7d7;
     text-transform: uppercase;
